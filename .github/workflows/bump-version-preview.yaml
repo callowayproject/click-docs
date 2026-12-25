@@ -3,12 +3,11 @@ name: Display version hint
 on:
   pull_request:
     types: [synchronize, opened, reopened, ready_for_review]
-    branches: [master, main]
+    branches: [main]
 
 permissions:
   contents: read
   pull-requests: write
-  id-token: write
 
 concurrency: version-preview-${{ github.ref }}
 
@@ -22,7 +21,7 @@ jobs:
           fetch-depth: 0
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
